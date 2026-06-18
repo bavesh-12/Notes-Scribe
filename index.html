@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteScribe — Markdown Notes</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon">📝</span>
+          <h1>NoteScribe</h1>
+        </div>
+        <button class="btn btn-primary" id="newNoteBtn">+ New Note</button>
+      </div>
+      <ul class="notes-list" id="notesList"></ul>
+    </aside>
+
+    <main class="editor-area">
+      <div class="editor-toolbar">
+        <input type="text" class="note-title-input" id="noteTitle" placeholder="Untitled Note">
+        <span class="save-status" id="saveStatus">Saved</span>
+      </div>
+      <div class="split-pane">
+        <div class="pane editor-pane">
+          <div class="pane-label">Editor</div>
+          <textarea id="editor" placeholder="Write markdown here..."></textarea>
+        </div>
+        <div class="pane preview-pane">
+          <div class="pane-label">Preview</div>
+          <div class="preview-content" id="preview"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📋</div>
+      <h2>No note selected</h2>
+      <p>Create a new note or select one from the sidebar.</p>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
